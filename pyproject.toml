@@ -1,0 +1,14 @@
+[project]
+name = "personal-expense-tracker"
+version = "0.1.0"
+description = "Personal Expense Tracker with Data Visualization"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Akash Das" }
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra"

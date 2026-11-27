@@ -5,14 +5,23 @@ venv/
 # Python cache
 __pycache__/
 *.py[cod]
+*$py.class
 
-# Testing
+# Testing & coverage
 .pytest_cache/
 .coverage
 htmlcov/
 
 # Environment secrets
 .env
+.env.*
+
+# IDE temporary files
+.idea/
+*.swp
+*.swo
+.vscode/*
+!.vscode/settings.json
 
 # Operating system
 .DS_Store
@@ -20,3 +29,18 @@ Thumbs.db
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Raw public datasets (preserved locally, excluded from Git)
+data/raw/*
+!data/raw/.gitkeep
+
+# Generated outputs and reports (retain folder structure and READMEs)
+outputs/charts/*
+!outputs/charts/.gitkeep
+outputs/exports/*
+!outputs/exports/.gitkeep
+outputs/summaries/*
+!outputs/summaries/.gitkeep
+reports/*
+!reports/.gitkeep
+!reports/README.md
