@@ -29,3 +29,10 @@ Chronological record of project milestones, implemented changes, and validation 
 
 - **Action:** Created the modular project directory structure (`data/`, `notebooks/`, `src/expense_tracker/`, `app/components/`, `outputs/`, `reports/`, `images/`, `tests/`, `.github/workflows/`), added `.gitkeep` files and folder `README.md`s, created lightweight Python module placeholders (`src/expense_tracker/*`, `app/streamlit_app.py`, `main.py`), standardized `docs/` filenames to `UPPERCASE_WITH_UNDERSCORES.md`, added `PROJECT_OVERVIEW.md`, `DEVELOPMENT_ROADMAP.md`, `TESTING_GUIDE.md`, `USER_GUIDE.md`, `SCREENSHOT_GUIDE.md`, `LICENSE_SELECTION_PENDING.md`, root `README.md`, `CONTRIBUTING.md`, `pyproject.toml`, and updated `.gitignore`.
 - **Validation:** Ran `python -m compileall -q src app main.py tests`, verified package imports (`expense_tracker`, `app`, `app.streamlit_app`, `main`), executed `python main.py`, verified `.gitignore` rules, and confirmed no nested `.git` repositories exist.
+
+---
+
+## 2026-11-27 — Phase 3: Expense CSV Creation Completed
+
+- **Action:** Downloaded unmodified **MoneyData – Bank Transactions Dataset** (`data/raw/laramee26openBankTransactionData.xlsx`, 507,389 bytes, SHA-256 `716eaf9ad4a3cf60dc9c9c8a20ed9a917c545a1b5f139f40ed91d2104faa3ff7`), inspected both sheets (`Anonymized Original with Catego` and `Description of Categories`), generated standardized `data/processed/moneydata_transactions.csv` (6,567 rows × 11 columns), added `tests/test_processed_csv.py`, and documented schema/attribution in `docs/DATASET_AND_MODEL.md` and `docs/DATA_FLOW.md`.
+- **Validation:** Ran `pytest` (`3 passed` in `tests/test_processed_csv.py`), verified `data/raw/laramee26openBankTransactionData.xlsx` is ignored by `.gitignore`, and confirmed clean Git working tree on `main`.
