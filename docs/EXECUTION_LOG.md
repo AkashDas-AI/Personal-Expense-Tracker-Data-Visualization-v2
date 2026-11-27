@@ -36,3 +36,10 @@ Chronological record of project milestones, implemented changes, and validation 
 
 - **Action:** Downloaded unmodified **MoneyData – Bank Transactions Dataset** (`data/raw/laramee26openBankTransactionData.xlsx`, 507,389 bytes, SHA-256 `716eaf9ad4a3cf60dc9c9c8a20ed9a917c545a1b5f139f40ed91d2104faa3ff7`), inspected both sheets (`Anonymized Original with Catego` and `Description of Categories`), generated standardized `data/processed/moneydata_transactions.csv` (6,567 rows × 11 columns), added `tests/test_processed_csv.py`, and documented schema/attribution in `docs/DATASET_AND_MODEL.md` and `docs/DATA_FLOW.md`.
 - **Validation:** Ran `pytest` (`3 passed` in `tests/test_processed_csv.py`), verified `data/raw/laramee26openBankTransactionData.xlsx` is ignored by `.gitignore`, and confirmed clean Git working tree on `main`.
+
+---
+
+## 2026-11-27 — Phase 3 Supplementary Data Integrity Audit
+
+- **Action:** Audited raw workbook cells (`openpyxl`), CSV source-mapping (`pandas`), `tests/test_processed_csv.py`, and dataset documentation. Corrected `docs/DATASET_AND_MODEL.md` to distinguish between inferred currency (`NON-GBP PURCH FEE`, UK locations) and unconfirmed workbook metadata (`General` number format, no currency column), and documented exact Excel date cell counts (3,751 `str` vs 2,816 `datetime` with `mm/dd/yyyy`/`m/d/yyyy` formatting).
+- **Validation:** Verified 1-to-1 row/column mapping across all 6,567 transactions (`0` missing dates in rows `2..6568`, `0.0` max balance diff) and confirmed clean Git working tree on `main`.

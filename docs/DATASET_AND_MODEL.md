@@ -26,7 +26,7 @@
 | Source Column | Pandas Dtype | Null Count | Notes |
 | :--- | :--- | ---: | :--- |
 | `Transaction Number` | `int64` | 0 | Sequential transaction ID |
-| `Transaction Date` | `object` | 0 | Mixed `DD/MM/YYYY` strings (3,751 rows) and Excel-parsed `datetime` values (2,816 rows) |
+| `Transaction Date` | `object` | 0 | Mixed `DD/MM/YYYY` strings (3,751 cells, `General` format) and Excel-parsed `datetime` cells (2,816 cells, `mm/dd/yyyy` / `m/d/yyyy` format where month & day <= 12) |
 | `Transaction Type` | `str` | 61 | 13 unique bank codes (`BP`, `DEB`, `FPO`, `FPI`, `DD`, `CPT`, `BGC`, `DEP`, `PAY`, `SO`, etc.) |
 | `Transaction Description` | `object` | 0 | 908 unique merchant/transaction descriptions |
 | `Debit Amount` | `float64` | 445 | Non-null for 6,122 debit transactions |
@@ -37,7 +37,7 @@
 | `Location Country` | `str` | 686 | 16 unique countries (`UK`, `Italy`, `USA`, etc.) |
 
 - **Exact Duplicate Rows:** `0`
-- **Currency:** GBP (British Pounds), inferred from UK retail bank context (`NON-GBP PURCH FEE`, UK locations). Preserved unmodified with no currency conversion.
+- **Currency Verification:** No explicit `Currency` column exists in the workbook, and all 24,942 monetary cells (`Debit Amount`, `Credit Amount`, `Balance`) use Excel's `General` number format with no currency symbol. While `NON-GBP PURCH FEE` descriptions and UK locations strongly suggest GBP, currency is **not explicitly confirmed** in the workbook metadata. All amounts are preserved unmodified, and **neutral monetary labels (without a currency symbol)** should be used unless currency is explicitly verified.
 
 ## 3. Standardized Processed CSV (`data/processed/moneydata_transactions.csv`)
 
