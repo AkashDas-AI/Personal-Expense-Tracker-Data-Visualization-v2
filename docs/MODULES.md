@@ -17,7 +17,7 @@
 | `visualization` | `src/expense_tracker/visualization.py` | Static Matplotlib/Seaborn PNG charts for category & monthly outflow trends | Implemented (Phase 8) |
 | `report_generator` | `src/expense_tracker/report_generator.py` | Markdown & 9-page PDF report generation from Phase 5–8 outputs | Implemented (Phase 9) |
 | `utils` | `src/expense_tracker/utils.py` | Shared formatting, validation, and filesystem utilities | Placeholder |
-| `streamlit_app` | `app/streamlit_app.py` | Interactive Streamlit dashboard (KPIs, filters, charts) | Placeholder |
+| `streamlit_app` | `app/streamlit_app.py` | Interactive Streamlit dashboard (KPIs, date/category filters, Plotly charts, report downloads) | Implemented (Phase 10) |
 | `main` | `main.py` | Command-line entry point for running the pipeline (loads, cleans, runs analytics, generates 7 PNGs + MD/PDF reports) | Integrated (Phase 9) |
 
 ## 2. Module Details
@@ -69,5 +69,9 @@
 ### `src/expense_tracker/report_generator.py`
 - **Purpose:** Generates portable Markdown (`reports/EXPENSE_REPORT.md`) and 9-page PDF (`reports/EXPENSE_REPORT.pdf` via `matplotlib.backends.backend_pdf.PdfPages`, zero extra dependencies) from validated Phase 5–8 outputs.
 - **Public Interface:** `load_report_inputs`, `build_report_context`, `render_markdown_report`, `generate_pdf_report`, `generate_reports`, and `ReportGenerationError`.
+
+### `app/streamlit_app.py` & `app/components/dashboard_data.py`
+- **Purpose:** Interactive Streamlit dashboard reusing Phase 4–9 modules with neutral monetary labels (`currency unconfirmed`), debit-only filtering (`445` credits excluded), `Uncategorized` preservation, empty-state warnings, and Markdown/PDF report download buttons.
+- **Public Data Helpers:** `load_cleaned_transactions`, `get_filter_bounds`, `filter_debit_transactions`, `compute_dashboard_views`, `load_report_artifacts`.
 
 *(Details for remaining modules will be added as they are implemented in Phases 5–11.)*

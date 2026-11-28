@@ -11,11 +11,11 @@ Once completed, the application will support the following end-to-end workflow:
 
 1. **Dataset Preparation (Phase 3):** Place the unmodified public dataset (**MoneyData – Bank Transactions Dataset**) in `data/raw/` and generate the standardized CSV in `data/processed/`.
 2. **CLI / Pipeline Execution (Phases 4–9 Implemented):** Run `python main.py` from the activated `.venv` to load, clean, run category/monthly analyses, generate 7 static PNG charts into `outputs/charts/`, and produce `reports/EXPENSE_REPORT.md` and `reports/EXPENSE_REPORT.pdf`.
-3. **Interactive Dashboard (Phase 10):** Launch the Streamlit interface from the repository root:
+3. **Interactive Dashboard (Phase 10 Implemented):** Launch the Streamlit interface from the repository root (with `.venv` activated):
    ```bash
    streamlit run app/streamlit_app.py
    ```
-   The dashboard will provide KPIs, category breakdowns, monthly spending trends, and interactive date/category filters.
+   The dashboard provides KPI cards, interactive date-range and category filters, Plotly category/monthly/volume/multi-category charts, empty-state handling, and Markdown/PDF report downloads.
 
 ## 2. Prerequisites
 
