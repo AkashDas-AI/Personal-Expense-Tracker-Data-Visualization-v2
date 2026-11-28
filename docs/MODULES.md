@@ -11,14 +11,14 @@
 | :--- | :--- | :--- | :--- |
 | `config` | `src/expense_tracker/config.py` | Configurable directory/file paths and expected schema constants | Implemented (Phase 4) |
 | `data_loader` | `src/expense_tracker/data_loader.py` | Load standardized CSV into Pandas DataFrames with schema & error validation | Implemented (Phase 4) |
-| `data_cleaning` | `src/expense_tracker/data_cleaning.py` | Standardize columns/types; handle nulls, duplicates, invalid dates, and debit/credit checks | Placeholder |
+| `data_cleaning` | `src/expense_tracker/data_cleaning.py` | Evidence-based date normalization, missing-value retention, text standardization, and audit reporting | Implemented (Phase 5) |
 | `expense_manager` | `src/expense_tracker/expense_manager.py` | Structured access and filtering over cleaned transactions | Placeholder |
 | `analytics` | `src/expense_tracker/analytics.py` | Category-wise summaries, monthly trend metrics, and evidence-based insights | Placeholder |
 | `visualization` | `src/expense_tracker/visualization.py` | Matplotlib, Seaborn, and Plotly charts with clear labels and units | Placeholder |
 | `report_generator` | `src/expense_tracker/report_generator.py` | Exportable financial summaries and reports | Placeholder |
 | `utils` | `src/expense_tracker/utils.py` | Shared formatting, validation, and filesystem utilities | Placeholder |
 | `streamlit_app` | `app/streamlit_app.py` | Interactive Streamlit dashboard (KPIs, filters, charts) | Placeholder |
-| `main` | `main.py` | Command-line entry point for running the pipeline (currently loads & summarizes dataset) | Integrated (Phase 4) |
+| `main` | `main.py` | Command-line entry point for running the pipeline (loads, cleans, and persists audit artifacts) | Integrated (Phase 5) |
 
 ## 2. Module Details
 
@@ -35,5 +35,16 @@
   - `DataLoadError(Exception)` — Base exception for loading/validation errors.
   - `DataFileNotFoundError(DataLoadError, FileNotFoundError)` — Raised when the target CSV file does not exist.
 - **Validation & Error Handling:** Verifies file existence and file type, catches `EmptyDataError`, `ParserError`, `UnicodeDecodeError`, and `OSError`, checks required columns, and rejects empty DataFrames.
+
+### `src/expense_tracker/data_cleaning.py`
+- **Purpose:** Traceable, deterministic cleaning of loaded transactions without mutating the caller's DataFrame or overwriting Phase 3 outputs.
+- **Public Interface:**
+  - `clean_transactions(df=None, *, source_label=None) -> tuple[pd.DataFrame, CleaningAuditReport]`
+  - `clean_transaction_dates(df) -> tuple[pd.DataFrame, dict]`
+  - `standardize_text_fields(df) -> tuple[pd.DataFrame, dict]`
+  - `verify_financial_integrity(before_df, after_df) -> dict`
+  - `save_cleaned_outputs(cleaned_df, report, ...) -> None`
+  - `CleaningAuditReport` dataclass (`to_dict()`, `to_markdown()`)
+- **Audit Traceability:** Preserves `transaction_date_original` and records `transaction_date_status` (`valid_as_is`, `corrected_with_evidence`, `ambiguous_unresolved`, `invalid_or_missing`).
 
 *(Details for remaining modules will be added as they are implemented in Phases 5–11.)*

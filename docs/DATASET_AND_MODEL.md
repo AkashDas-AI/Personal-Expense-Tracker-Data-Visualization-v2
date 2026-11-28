@@ -58,10 +58,15 @@
 | `Location Country` | `location_country` | Renamed to `snake_case` |
 | *(Derived)* | `transaction_direction` | Derived directly from non-null `debit_amount` (`debit`: 6,122) vs. `credit_amount` (`credit`: 445); verified 0 rows have both or neither |
 
-## 4. Transformation & Cleaning Boundary
+## 4. Transformation & Cleaning Summary (Phase 5)
 
-- Phase 3 preserves all values faithfully without fabricating fields (e.g., no invented payment methods) or running the full cleaning pipeline.
-- Handling nulls (61 `transaction_type`, 24 `category`, 672 `location_city`, 686 `location_country`), normalizing city casing, and resolving Excel's `DD/MM/YYYY` vs `datetime` date parsing are scheduled for **Phase 5 – Data Cleaning**.
+- **Cleaned Output:** `data/processed/moneydata_transactions_cleaned.csv` (6,567 rows × 13 columns, adding `transaction_date_original` and `transaction_date_status` for full traceability; Phase 3 `moneydata_transactions.csv` remains unmodified).
+- **Date Normalization (Anchor-Based):**
+  - Unambiguous `DD/MM/YYYY` strings (`3,751`) and same-day/month dates (`195`) were preserved as `valid_as_is` (`3,946` total) and formatted to ISO `YYYY-MM-DD`.
+  - Excel-parsed `YYYY-MM-DD 00:00:00` cells (`2,621` where `month != day`) were corrected to `DD/MM/YYYY` (`corrected_with_evidence`) **only** because surrounding unambiguous `DD/MM/YYYY` anchors proved the swapped date fits `[next_anchor, prev_anchor]` while the literal date does not. `0` rows remained `ambiguous_unresolved` or `invalid_or_missing`.
+- **Missing Values:** Retained as `NaN` without fabrication (`transaction_type`: 61 interest postings; `category`: 24; `location_city`: 672; `location_country`: 686; `debit_amount`: 445; `credit_amount`: 6,122).
+- **Text Standardization:** Trimmed whitespace (`category` 30 → 29 distinct) and normalized exact case-variant city names (`location_city` 58 → 54 distinct, e.g., `nottingham` → `Nottingham`, `swansea` → `Swansea`) without merging distinct cities.
+- **Financial Integrity:** `debit_amount` sum (`511,178.92`), `credit_amount` sum (`503,203.29`), `balance`, and `transaction_number` (`1..6567`) are 100% preserved. Currency remains unconfirmed in workbook metadata.
 
 ## 5. Model & Learning Pipeline
 
