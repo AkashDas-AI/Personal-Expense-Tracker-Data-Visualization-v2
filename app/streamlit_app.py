@@ -27,6 +27,7 @@ from app.components.dashboard_data import (  # noqa: E402
 )
 from expense_tracker.config import DEFAULT_CLEANED_CSV_PATH  # noqa: E402
 from expense_tracker.data_loader import DataLoadError  # noqa: E402
+from expense_tracker.insights import generate_insights_summary  # noqa: E402
 from expense_tracker.visualization import prepare_monthly_category_pivot  # noqa: E402
 
 
@@ -131,11 +132,12 @@ def main() -> None:
         delta_color="off",
     )
 
-    tab_cat, tab_mon, tab_mcat, tab_rep = st.tabs(
+    tab_cat, tab_mon, tab_mcat, tab_ins, tab_rep = st.tabs(
         [
             "Category Analysis",
             "Monthly Trends & Volume",
             "Monthly Category Breakdown",
+            "Insights & Interpretation",
             "Reports & Attribution",
         ]
     )
@@ -210,6 +212,23 @@ def main() -> None:
             },
         )
         st.plotly_chart(fig_mcat, use_container_width=True)
+
+    with tab_ins:
+        st.subheader("Evidence-Based Insights (Filtered Selection)")
+        insights = generate_insights_summary(
+            filtered_df,
+            views["category_summary"],
+            views["monthly_summary"],
+            views["monthly_category_summary"],
+        )
+        conc = insights["observed_and_calculated"]["category_concentration"]
+        var = insights["observed_and_calculated"]["monthly_variability"]
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Top 3 Concentration", f"{conc['top_3_share_pct']:.2f}%")
+        c2.metric("Capital & Savings Share", f"{conc['capital_savings_share_pct']:.2f}%")
+        c3.metric("Median Monthly Outflow", f"{var['median_monthly_outflow']:,.2f}")
+        for note in insights["interpretations"]:
+            st.markdown(f"- {note}")
 
     with tab_rep:
         st.subheader("Generated Analytical Reports")

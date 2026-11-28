@@ -30,6 +30,10 @@ from expense_tracker.data_cleaning import (  # noqa: E402
     save_cleaned_outputs,
 )
 from expense_tracker.data_loader import DataLoadError, load_transactions  # noqa: E402
+from expense_tracker.insights import (  # noqa: E402
+    generate_insights_summary,
+    save_insights_outputs,
+)
 from expense_tracker.report_generator import (  # noqa: E402
     ReportGenerationError,
     generate_reports,
@@ -79,6 +83,14 @@ def main() -> int:
         print(f"Error generating reports: {exc}", file=sys.stderr)
         return 1
 
+    insights = generate_insights_summary(
+        cleaned_df,
+        category_summary,
+        monthly_summary,
+        monthly_cat_summary,
+    )
+    insights_paths = save_insights_outputs(insights)
+
     print(
         f"Loaded {len(raw_df)} and cleaned {len(cleaned_df)} transactions "
         f"(dates corrected: {len(report.date_corrections)}, "
@@ -101,6 +113,9 @@ def main() -> int:
     )
     print(
         f"Generated reports -> {report_paths['markdown']} & {report_paths['pdf']}."
+    )
+    print(
+        f"Generated insights -> {insights_paths['markdown']} & {insights_paths['json']}."
     )
     return 0
 
