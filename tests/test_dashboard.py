@@ -11,6 +11,7 @@ from app.components.dashboard_data import (
     get_filter_bounds,
     load_cleaned_transactions,
     load_report_artifacts,
+    sanitize_markdown_preview,
 )
 from expense_tracker.data_loader import DataLoadError
 
@@ -168,3 +169,96 @@ def test_streamlit_app_module_and_empty_filter_smoke(monkeypatch: pytest.MonkeyP
     _run_with_selection([])
     assert len(recorded["warnings"]) == 1
     assert "No debit transactions match" in recorded["warnings"][0]
+
+
+def test_sanitize_markdown_preview_preserves_download_and_removes_broken_links() -> None:
+    """Preview helper replaces relative chart links while raw download remains intact."""
+    artifacts = load_report_artifacts()
+    raw_md = artifacts["markdown_text"]
+    assert raw_md is not None
+    assert "../outputs/charts/CATEGORY_EXPENSE_BAR.png" in raw_md
+
+    preview_md = sanitize_markdown_preview(raw_md)
+    assert "../outputs/charts/" not in preview_md
+    assert "view interactively in the dashboard tabs" in preview_md
+
+
+def test_streamlit_app_missing_data_error_stops_cleanly(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """When loading fails with DataLoadError, main() calls st.error and st.stop."""
+
+    class _StopCalled(RuntimeError):
+        pass
+
+    errors: list[str] = []
+    monkeypatch.setattr(streamlit_app.st, "set_page_config", lambda **kw: None)
+    monkeypatch.setattr(streamlit_app.st, "title", lambda *a, **kw: None)
+    monkeypatch.setattr(streamlit_app.st, "caption", lambda *a, **kw: None)
+    monkeypatch.setattr(streamlit_app.st, "error", lambda msg: errors.append(msg))
+
+    def _raise_stop() -> None:
+        raise _StopCalled()
+
+    monkeypatch.setattr(streamlit_app.st, "stop", _raise_stop)
+    monkeypatch.setattr(
+        streamlit_app,
+        "_cached_load_transactions",
+        lambda: (_ for _ in ()).throw(DataLoadError("missing cleaned csv")),
+    )
+
+    with pytest.raises(_StopCalled):
+        streamlit_app.main()
+
+    assert len(errors) == 1
+    assert "Unable to load cleaned transaction data" in errors[0]
+
+
+def test_streamlit_app_invalid_date_range_stops_cleanly(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """When start_date > end_date, main() calls st.sidebar.error and st.stop."""
+
+    class _StopCalled(RuntimeError):
+        pass
+
+    class _Ctx:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    sidebar_errors: list[str] = []
+
+    class _BadDateSidebar:
+        def header(self, *args, **kwargs):
+            pass
+
+        def date_input(self, label, value, **kwargs):
+            return (date(2022, 5, 10), date(2022, 5, 1))
+
+        def error(self, msg):
+            sidebar_errors.append(msg)
+
+    monkeypatch.setattr(streamlit_app.st, "set_page_config", lambda **kw: None)
+    monkeypatch.setattr(streamlit_app.st, "title", lambda *a, **kw: None)
+    monkeypatch.setattr(streamlit_app.st, "caption", lambda *a, **kw: None)
+    monkeypatch.setattr(streamlit_app.st, "markdown", lambda *a, **kw: None)
+    monkeypatch.setattr(streamlit_app.st, "expander", lambda *a, **kw: _Ctx())
+    monkeypatch.setattr(streamlit_app.st, "sidebar", _BadDateSidebar())
+    monkeypatch.setattr(
+        streamlit_app.st,
+        "stop",
+        lambda: (_ for _ in ()).throw(_StopCalled()),
+    )
+    monkeypatch.setattr(
+        streamlit_app,
+        "_cached_load_transactions",
+        lambda: load_cleaned_transactions(),
+    )
+
+    with pytest.raises(_StopCalled):
+        streamlit_app.main()
+
+    assert sidebar_errors == ["Start date must be on or before end date."]
