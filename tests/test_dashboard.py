@@ -158,9 +158,12 @@ def test_streamlit_app_module_and_empty_filter_smoke(monkeypatch: pytest.MonkeyP
 
     bounds = get_filter_bounds(load_cleaned_transactions())
     _run_with_selection(bounds["categories"])
-    assert len(recorded["metrics"]) == 4
+    assert len(recorded["metrics"]) == 7
     assert recorded["metrics"][0][1] == "511,178.92"
     assert recorded["metrics"][1][1] == "6,122"
+    assert recorded["metrics"][4] == ("Top 3 Concentration", "52.62%")
+    assert recorded["metrics"][5] == ("Capital & Savings Share", "46.81%")
+    assert recorded["metrics"][6] == ("Median Monthly Outflow", "4,213.62")
     assert recorded["charts"] == 4
     assert recorded["downloads"] == 2
     assert recorded["warnings"] == []
