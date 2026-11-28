@@ -10,17 +10,17 @@ The **Personal Expense Tracker with Data Visualization** is a modular Python app
 
 This project is built for:
 - Academic learning and practical Python software engineering.
-- Portfolio presentation and technical interview preparation.
+- Portfolio presentation and technical demonstration.
 
-## 2. Scope & Planned Features
+## 2. Implemented Features (Phases 1–11)
 
-- **Data Ingestion & Standardization:** Load raw transaction datasets and produce a standardized processed CSV without modifying raw source files.
-- **Data Cleaning & Validation:** Handle missing values, duplicate records, invalid dates, incorrect data types, and debit/credit classification.
-- **Category-wise Analysis:** Compute category totals, percentages, averages, and highest/lowest spending categories.
-- **Monthly Trend Analysis:** Track monthly totals, averages, and spending patterns with year/month filtering.
-- **Data Visualization:** Produce clear, labeled charts using Matplotlib, Seaborn, and Plotly.
-- **Report Generation:** Export structured financial summaries grounded in the processed dataset.
-- **Interactive Dashboard:** Provide a Streamlit web interface with KPIs, interactive filters, and charts.
+- **Data Ingestion & Standardization:** Preserves the unmodified raw workbook (`data/raw/`) and provides a validated CSV loader (`data_loader.py`) over `6,567` transactions.
+- **Traceable Data Cleaning:** Recovers `2,621` Excel-swapped dates using unambiguous `DD/MM/YYYY` anchors, trims whitespace, standardizes case-variant cities (`58 → 54`), retains missing optional fields without fabrication, and writes audit reports.
+- **Category-wise & Monthly Trend Analysis:** Aggregates `6,122` debit transactions (`445` credits excluded) across `27` reporting categories and `85` consecutive months (`2015-07` to `2022-07`), reconciling to `511,178.92` (`0.000000` diff).
+- **Static Data Visualization:** Generates 7 high-DPI Matplotlib/Seaborn PNG charts in `outputs/charts/`.
+- **Automated Report Generation:** Produces deterministic Markdown (`EXPENSE_REPORT.md`) and 9-page PDF (`EXPENSE_REPORT.pdf`) reports.
+- **Interactive Streamlit Dashboard:** Provides KPI metrics, date/category filters, 4 Plotly/KPI tabs + Insights tab, empty-state handling, and Markdown/PDF download buttons.
+- **Evidence-Based Insights:** Quantifies category concentration, capital/savings allocation (`46.81%`), monthly IQR variability, frequency-vs-outflow correlation, and category persistence.
 
 ## 3. Technology Stack
 
@@ -28,5 +28,5 @@ This project is built for:
 - **Data Processing:** Pandas, NumPy, OpenPyXL
 - **Visualization:** Matplotlib, Seaborn, Plotly
 - **Dashboard:** Streamlit
-- **Testing:** Pytest
+- **Testing:** Pytest (`49` automated tests)
 - **Version Control:** Git & GitHub

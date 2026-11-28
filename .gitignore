@@ -44,3 +44,6 @@ outputs/summaries/*
 reports/*
 !reports/.gitkeep
 !reports/README.md
+
+# Personal interview preparation notes (local only, never pushed to GitHub)
+docs/INTERVIEW_PREP_GUIDE.md
