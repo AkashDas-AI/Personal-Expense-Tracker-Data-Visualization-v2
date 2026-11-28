@@ -53,5 +53,6 @@ reports/*
 !reports/.gitkeep
 !reports/README.md
 
-# Personal interview preparation notes (local only, never pushed to GitHub)
+# Personal local notes & guides (never pushed to GitHub)
 docs/INTERVIEW_PREP_GUIDE.md
+docs/LOCAL_CLEANUP_AND_RESTORATION_GUIDE.md
