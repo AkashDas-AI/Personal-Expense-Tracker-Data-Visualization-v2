@@ -3,7 +3,7 @@
 **Project:** Personal Expense Tracker with Data Visualization  
 **Author:** Akash Das
 
-> **Status:** Planned modular structure created (Phase 2) — Implementations pending Phases 4–11.
+> **Status:** Planned modular structure created (Phase 2) - Implementations pending Phases 4–11.
 
 ## 1. Module Directory
 
@@ -36,8 +36,8 @@
 - **Public Interface:**
   - `load_transactions(file_path=None, *, expected_columns=EXPECTED_TRANSACTION_COLUMNS) -> pd.DataFrame`
   - `validate_transaction_schema(df, expected_columns=EXPECTED_TRANSACTION_COLUMNS, source_label="dataset") -> None`
-  - `DataLoadError(Exception)` — Base exception for loading/validation errors.
-  - `DataFileNotFoundError(DataLoadError, FileNotFoundError)` — Raised when the target CSV file does not exist.
+  - `DataLoadError(Exception)` - Base exception for loading/validation errors.
+  - `DataFileNotFoundError(DataLoadError, FileNotFoundError)` - Raised when the target CSV file does not exist.
 - **Validation & Error Handling:** Verifies file existence and file type, catches `EmptyDataError`, `ParserError`, `UnicodeDecodeError`, and `OSError`, checks required columns, and rejects empty DataFrames.
 
 ### `src/expense_tracker/data_cleaning.py`
@@ -64,7 +64,7 @@
   - `calculate_monthly_category_expenses(df, *, uncategorized_label="Uncategorized") -> pd.DataFrame`
   - `calculate_monthly_trend_summary(df, *, uncategorized_label="Uncategorized") -> tuple[pd.DataFrame, pd.DataFrame, dict]`
   - `save_monthly_analysis_outputs(monthly_df, monthly_cat_df, metadata, ...) -> None`
-  - `AnalyticsError(ValueError)` — Raised on empty inputs, missing columns, duplicate `transaction_number`, missing/invalid `transaction_date`, missing/negative debit amounts, or zero debit rows.
+  - `AnalyticsError(ValueError)` - Raised on empty inputs, missing columns, duplicate `transaction_number`, missing/invalid `transaction_date`, missing/negative debit amounts, or zero debit rows.
 
 ### `src/expense_tracker/visualization.py`
 - **Purpose:** Renders 7 static PNG charts into `outputs/charts/` using Matplotlib and Seaborn from validated Phase 6 and Phase 7 summary tables with neutral monetary labels (`currency unconfirmed`).

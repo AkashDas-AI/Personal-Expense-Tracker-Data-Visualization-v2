@@ -2,7 +2,7 @@
 
 **Project:** Personal Expense Tracker with Data Visualization  
 **Author:** Akash Das  
-**Status:** Phase 3 Complete — Raw dataset acquired & standardized CSV created (Phase 5 cleaning pending).
+**Status:** Phase 3 Complete - Raw dataset acquired & standardized CSV created (Phase 5 cleaning pending).
 
 ## 1. Dataset Attribution & Source
 
@@ -18,8 +18,8 @@
 - **Size:** 507,389 bytes
 - **SHA-256:** `716eaf9ad4a3cf60dc9c9c8a20ed9a917c545a1b5f139f40ed91d2104faa3ff7`
 - **Worksheets:**
-  1. `Anonymized Original with Catego` — **6,567 rows × 10 columns** (primary transaction ledger)
-  2. `Description of Categories` — **47 rows × 2 columns** (citation header + category descriptions)
+  1. `Anonymized Original with Catego` - **6,567 rows × 10 columns** (primary transaction ledger)
+  2. `Description of Categories` - **47 rows × 2 columns** (citation header + category descriptions)
 
 ### Observed Source Schema (`Anonymized Original with Catego`)
 
@@ -60,13 +60,14 @@
 
 ## 4. Transformation & Cleaning Summary (Phase 5)
 
-- **Cleaned Output:** `data/processed/moneydata_transactions_cleaned.csv` (6,567 rows × 13 columns, adding `transaction_date_original` and `transaction_date_status` for full traceability; Phase 3 `moneydata_transactions.csv` remains unmodified).
+- **Cleaned Output:** `data/processed/moneydata_transactions_cleaned.csv` (6,567 rows x 13 columns spanning `85` consecutive months from `2015-07` through `2022-07`; `6,122` debit transactions and `445` credit transactions; Phase 3 `moneydata_transactions.csv` remains unmodified).
 - **Date Normalization (Anchor-Based):**
   - Unambiguous `DD/MM/YYYY` strings (`3,751`) and same-day/month dates (`195`) were preserved as `valid_as_is` (`3,946` total) and formatted to ISO `YYYY-MM-DD`.
   - Excel-parsed `YYYY-MM-DD 00:00:00` cells (`2,621` where `month != day`) were corrected to `DD/MM/YYYY` (`corrected_with_evidence`) **only** because surrounding unambiguous `DD/MM/YYYY` anchors proved the swapped date fits `[next_anchor, prev_anchor]` while the literal date does not. `0` rows remained `ambiguous_unresolved` or `invalid_or_missing`.
 - **Missing Values:** Retained as `NaN` without fabrication (`transaction_type`: 61 interest postings; `category`: 24; `location_city`: 672; `location_country`: 686; `debit_amount`: 445; `credit_amount`: 6,122).
-- **Text Standardization:** Trimmed whitespace (`category` 30 → 29 distinct) and normalized exact case-variant city names (`location_city` 58 → 54 distinct, e.g., `nottingham` → `Nottingham`, `swansea` → `Swansea`) without merging distinct cities.
+- **Text Standardization:** Trimmed whitespace (`category` 30 -> 29 distinct) and normalized exact case-variant city names (`location_city` 58 -> 54 distinct, e.g., `nottingham` -> `Nottingham`, `swansea` -> `Swansea`) without merging distinct cities.
 - **Financial Integrity:** `debit_amount` sum (`511,178.92`), `credit_amount` sum (`503,203.29`), `balance`, and `transaction_number` (`1..6567`) are 100% preserved. Currency remains unconfirmed in workbook metadata.
+- **Licensing Separation:** The CC BY 4.0 license applies strictly to the MoneyData dataset; the enhanced project's software license remains pending owner selection (see [LICENSE_SELECTION_PENDING.md](./LICENSE_SELECTION_PENDING.md)).
 
 ## 5. Model & Learning Pipeline
 

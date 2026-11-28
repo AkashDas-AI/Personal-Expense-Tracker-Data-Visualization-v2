@@ -19,13 +19,13 @@ Thank you for contributing to **Personal Expense Tracker with Data Visualization
 
 - Work on the authorized branch (`main` or feature branches when approved).
 - Use Conventional Commits with optional phase scopes:
-  - `feat(phase-X): ...` — New functionality
-  - `fix(phase-X): ...` — Bug fixes
-  - `docs(phase-X): ...` — Documentation updates
-  - `test(phase-X): ...` — Test additions or updates
-  - `refactor(phase-X): ...` — Code restructuring
-  - `build(phase-X): ...` — Dependency or build configuration changes
-  - `chore(phase-X): ...` — General maintenance
+  - `feat(phase-X): ...` - New functionality
+  - `fix(phase-X): ...` - Bug fixes
+  - `docs(phase-X): ...` - Documentation updates
+  - `test(phase-X): ...` - Test additions or updates
+  - `refactor(phase-X): ...` - Code restructuring
+  - `build(phase-X): ...` - Dependency or build configuration changes
+  - `chore(phase-X): ...` - General maintenance
 - Keep commits focused on logical, validated changes and ensure `git status` is clean after each task.
 
 ## 3. Code Formatting & Quality Standards

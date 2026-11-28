@@ -1,23 +1,29 @@
-# User Guide (Preliminary)
+# User Guide
 
 **Project:** Personal Expense Tracker with Data Visualization  
 **Author:** Akash Das
 
-> **Note:** This is a preliminary guide describing the intended application workflow. Core data processing, analytics, and the Streamlit dashboard are scheduled for implementation in Phases 3–10.
+## 1. Prerequisites & Setup
 
-## 1. Intended Workflow
+- Python 3.11+
+- Project-local virtual environment (`.venv`) with dependencies installed from `requirements.txt`:
+  ```powershell
+  python -m venv .venv
+  .\.venv\Scripts\Activate.ps1
+  python -m pip install -r requirements.txt
+  ```
 
-Once completed, the application will support the following end-to-end workflow:
+## 2. End-to-End Workflow
 
-1. **Dataset Preparation (Phase 3):** Place the unmodified public dataset (**MoneyData – Bank Transactions Dataset**) in `data/raw/` and generate the standardized CSV in `data/processed/`.
-2. **CLI / Pipeline Execution (Phases 4–9 Implemented):** Run `python main.py` from the activated `.venv` to load, clean, run category/monthly analyses, generate 7 static PNG charts into `outputs/charts/`, and produce `reports/EXPENSE_REPORT.md` and `reports/EXPENSE_REPORT.pdf`.
-3. **Interactive Dashboard (Phase 10 Implemented):** Launch the Streamlit interface from the repository root (with `.venv` activated):
+1. **Dataset Preparation (Phase 3):** Ensure the unmodified public workbook (**MoneyData - Bank Transactions Dataset**, DOI: `10.17632/dnxtg6n4rv.1`) is placed in `data/raw/`. The standardized CSVs (`moneydata_transactions.csv` and `moneydata_transactions_cleaned.csv`) reside in `data/processed/`.
+2. **CLI Pipeline Execution:** Run `python main.py` from the repository root with `.venv` activated to execute loading, cleaning, category/monthly analytics, 7 static PNG charts (`outputs/charts/`), summary CSVs/JSONs (`outputs/summaries/`), Markdown/PDF reports (`reports/EXPENSE_REPORT.{md,pdf}`), and insights (`reports/INSIGHTS_REPORT.md`).
+3. **Interactive Dashboard:** Launch the Streamlit interface from the repository root:
    ```bash
    streamlit run app/streamlit_app.py
    ```
-   The dashboard provides KPI cards, interactive date-range and category filters, Plotly category/monthly/volume/multi-category charts, empty-state handling, and Markdown/PDF report downloads.
+   The dashboard provides 4 KPI cards, sidebar date-range and category filters, 5 tabs (Category Analysis, Monthly Trends & Volume, Monthly Category Breakdown, Insights & Interpretation, and Reports & Attribution), empty-state warnings, and `EXPENSE_REPORT.{md,pdf}` downloads.
 
-## 2. Prerequisites
+## 3. Interpretation Notes
 
-- Python 3.11+
-- Project-local virtual environment (`.venv`) with dependencies installed from `requirements.txt`.
+- All monetary values use neutral labels because the source dataset currency is unconfirmed.
+- Categories such as `Investment`, `Account transfer`, and `Savings` represent categorized debit outflows rather than ordinary consumer spending.
