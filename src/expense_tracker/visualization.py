@@ -287,19 +287,13 @@ def plot_monthly_transaction_volume(
     return _save_figure(fig, output_path)
 
 
-def plot_monthly_category_trend(
+def prepare_monthly_category_pivot(
     monthly_category_df: pd.DataFrame,
-    output_path: Path,
     *,
     top_n: int = 5,
     other_label: str = "Other Categories",
-) -> Path:
-    """Render monthly outflow trend for top ``top_n`` categories plus aggregated others.
-
-    Categories are selected deterministically by overall ``total_amount`` descending
-    (tie-broken alphabetically by ``category``). Remaining categories are summed
-    into ``other_label`` rather than silently discarded.
-    """
+) -> tuple[pd.DataFrame, list[str]]:
+    """Build a zero-filled monthly pivot table for top ``top_n`` categories + others."""
     if top_n < 1:
         raise ValueError("top_n must be at least 1.")
 
@@ -331,13 +325,39 @@ def plot_monthly_category_trend(
     )
 
     months = sorted(grouped["year_month"].astype(str).unique().tolist())
-    pivot = grouped.pivot(
-        index="year_month", columns="plot_category", values="total_amount"
-    ).reindex(months, fill_value=0.0)
+    pivot = (
+        grouped.pivot(index="year_month", columns="plot_category", values="total_amount")
+        .reindex(months)
+        .fillna(0.0)
+    )
 
     ordered_cols = [c for c in selected_cats if c in pivot.columns]
     if other_label in pivot.columns:
         ordered_cols.append(other_label)
+    return pivot[ordered_cols], selected_cats
+
+
+def plot_monthly_category_trend(
+    monthly_category_df: pd.DataFrame,
+    output_path: Path,
+    *,
+    top_n: int = 5,
+    other_label: str = "Other Categories",
+) -> Path:
+    """Render monthly outflow trend for top ``top_n`` categories plus aggregated others.
+
+    Categories are selected deterministically by overall ``total_amount`` descending
+    (tie-broken alphabetically by ``category``). Remaining categories are summed
+    into ``other_label`` rather than silently discarded, and absent month/category
+    pairs are zero-filled so single-month categories render visibly.
+    """
+    pivot, selected_cats = prepare_monthly_category_pivot(
+        monthly_category_df,
+        top_n=top_n,
+        other_label=other_label,
+    )
+    months = pivot.index.astype(str).tolist()
+    ordered_cols = list(pivot.columns)
 
     fig, ax = plt.subplots(figsize=(13.5, 6.0))
     palette = sns.color_palette("tab10", n_colors=len(ordered_cols))
@@ -349,6 +369,8 @@ def plot_monthly_category_trend(
             label=col,
             linewidth=1.8,
             linestyle=linestyle,
+            marker="o",
+            markersize=3.2,
             color=color,
         )
 
