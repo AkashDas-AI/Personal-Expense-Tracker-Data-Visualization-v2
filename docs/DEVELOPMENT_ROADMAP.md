@@ -15,7 +15,7 @@ The project is executed sequentially across the following 12 phases. Each phase 
 | **Phase 6** | Category-wise Analysis | Calculate category totals, percentages, averages, and highest/lowest spending categories | Completed |
 | **Phase 7** | Monthly Trend Analysis | Analyze monthly totals, averages, patterns, and year/month filtering | Completed |
 | **Phase 8** | Data Visualization | Build labeled Matplotlib, Seaborn, and Plotly charts | Completed |
-| **Phase 9** | Report Generation | Generate financial summaries and exportable reports from processed data | Pending |
+| **Phase 9** | Report Generation | Generate financial summaries and exportable reports from processed data | Completed |
 | **Phase 10** | Streamlit Dashboard | Build interactive dashboard with KPIs, filters, charts, and edge-case handling | Pending |
 | **Phase 11** | Insights and Interpretation | Generate evidence-based observations from actual analytical results | Pending |
 | **Phase 12** | GitHub Upload and Documentation | Finalize `README.md`, capture screenshots, verify `.gitignore`, and prepare repository for GitHub | Pending |
