@@ -12,6 +12,11 @@ PROCESSED_DATA_DIR: Path = DATA_DIR / "processed"
 EXTERNAL_DATA_DIR: Path = DATA_DIR / "external"
 
 DEFAULT_PROCESSED_CSV_PATH: Path = PROCESSED_DATA_DIR / "moneydata_transactions.csv"
+DEFAULT_CLEANED_CSV_PATH: Path = PROCESSED_DATA_DIR / "moneydata_transactions_cleaned.csv"
+
+REPORTS_DIR: Path = PROJECT_ROOT / "reports"
+DEFAULT_CLEANING_AUDIT_JSON_PATH: Path = REPORTS_DIR / "data_cleaning_audit.json"
+DEFAULT_CLEANING_AUDIT_MD_PATH: Path = REPORTS_DIR / "data_cleaning_audit.md"
 
 EXPECTED_TRANSACTION_COLUMNS: tuple[str, ...] = (
     "transaction_number",
