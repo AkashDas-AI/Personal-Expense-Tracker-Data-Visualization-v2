@@ -30,6 +30,10 @@ from expense_tracker.data_cleaning import (  # noqa: E402
     save_cleaned_outputs,
 )
 from expense_tracker.data_loader import DataLoadError, load_transactions  # noqa: E402
+from expense_tracker.report_generator import (  # noqa: E402
+    ReportGenerationError,
+    generate_reports,
+)
 from expense_tracker.visualization import (  # noqa: E402
     VisualizationError,
     generate_all_charts,
@@ -37,7 +41,7 @@ from expense_tracker.visualization import (  # noqa: E402
 
 
 def main() -> int:
-    """Load, clean, analyze, and generate Phase 8 static visualizations."""
+    """Load, clean, analyze, visualize, and generate analytical reports."""
     try:
         raw_df = load_transactions(DEFAULT_PROCESSED_CSV_PATH)
     except DataLoadError as exc:
@@ -69,6 +73,12 @@ def main() -> int:
         print(f"Error generating charts: {exc}", file=sys.stderr)
         return 1
 
+    try:
+        report_paths = generate_reports()
+    except ReportGenerationError as exc:
+        print(f"Error generating reports: {exc}", file=sys.stderr)
+        return 1
+
     print(
         f"Loaded {len(raw_df)} and cleaned {len(cleaned_df)} transactions "
         f"(dates corrected: {len(report.date_corrections)}, "
@@ -88,6 +98,9 @@ def main() -> int:
     )
     print(
         f"Generated {len(chart_paths)} PNG charts -> {OUTPUTS_CHARTS_DIR}."
+    )
+    print(
+        f"Generated reports -> {report_paths['markdown']} & {report_paths['pdf']}."
     )
     return 0
 
