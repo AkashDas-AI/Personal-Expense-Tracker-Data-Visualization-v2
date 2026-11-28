@@ -9,6 +9,7 @@ All automated tests live under the `tests/` directory and are executed using `py
 - `tests/test_processed_csv.py` — Validates the standardized processed CSV (`6,567 × 11`, unique `transaction_number`, debit/credit mutual exclusivity).
 - `tests/test_data_loader.py` — Validates `load_transactions()` and `validate_transaction_schema()` (default/custom paths, value & null preservation, missing files, empty/header-only CSVs, missing columns, malformed/unreadable CSVs).
 - `tests/test_data_cleaning.py` — Validates `clean_transactions()`, `clean_transaction_dates()`, and `save_cleaned_outputs()` (reproducibility, non-mutation, anchor-based date correction, unresolved/invalid date handling, chronology exceptions, whitespace/city casing standardization, financial integrity, and audit artifact output).
+- `tests/test_analytics.py` — Validates `calculate_category_summary()`, `calculate_category_expenses()`, `calculate_category_percentages()`, `get_top_expense_categories()`, and `save_category_analysis_outputs()` (synthetic & real dataset reconciliation, `Uncategorized` grouping, credit exclusion, duplicate-ID protection, invalid input handling, and output persistence).
 
 Synthetic or minimal test fixtures are kept strictly separate from the primary public analytical dataset (using `pytest`'s `tmp_path`).
 
