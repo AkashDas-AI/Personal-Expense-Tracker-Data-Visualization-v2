@@ -15,10 +15,10 @@
 | `expense_manager` | `src/expense_tracker/expense_manager.py` | Structured access and filtering over cleaned transactions | Placeholder |
 | `analytics` | `src/expense_tracker/analytics.py` | Category-wise and monthly trend analysis of categorized debit outflows | Implemented (Phases 6–7) |
 | `visualization` | `src/expense_tracker/visualization.py` | Static Matplotlib/Seaborn PNG charts for category & monthly outflow trends | Implemented (Phase 8) |
-| `report_generator` | `src/expense_tracker/report_generator.py` | Exportable financial summaries and reports | Placeholder |
+| `report_generator` | `src/expense_tracker/report_generator.py` | Markdown & 9-page PDF report generation from Phase 5–8 outputs | Implemented (Phase 9) |
 | `utils` | `src/expense_tracker/utils.py` | Shared formatting, validation, and filesystem utilities | Placeholder |
 | `streamlit_app` | `app/streamlit_app.py` | Interactive Streamlit dashboard (KPIs, filters, charts) | Placeholder |
-| `main` | `main.py` | Command-line entry point for running the pipeline (loads, cleans, runs analytics, generates 7 PNG charts) | Integrated (Phase 8) |
+| `main` | `main.py` | Command-line entry point for running the pipeline (loads, cleans, runs analytics, generates 7 PNGs + MD/PDF reports) | Integrated (Phase 9) |
 
 ## 2. Module Details
 
@@ -65,5 +65,9 @@
 ### `src/expense_tracker/visualization.py`
 - **Purpose:** Renders 7 static PNG charts into `outputs/charts/` using Matplotlib and Seaborn from validated Phase 6 and Phase 7 summary tables with neutral monetary labels (`currency unconfirmed`).
 - **Public Interface:** `plot_category_expense_bar`, `plot_category_distribution`, `plot_top_five_categories`, `plot_monthly_expense_trend`, `plot_monthly_transaction_volume`, `plot_monthly_category_trend` (top 5 by total outflow + `"Other Categories"`), `plot_month_over_month_change` (omits undefined `NaN` first-month MoM), `generate_all_charts`, and `VisualizationError`.
+
+### `src/expense_tracker/report_generator.py`
+- **Purpose:** Generates portable Markdown (`reports/EXPENSE_REPORT.md`) and 9-page PDF (`reports/EXPENSE_REPORT.pdf` via `matplotlib.backends.backend_pdf.PdfPages`, zero extra dependencies) from validated Phase 5–8 outputs.
+- **Public Interface:** `load_report_inputs`, `build_report_context`, `render_markdown_report`, `generate_pdf_report`, `generate_reports`, and `ReportGenerationError`.
 
 *(Details for remaining modules will be added as they are implemented in Phases 5–11.)*
