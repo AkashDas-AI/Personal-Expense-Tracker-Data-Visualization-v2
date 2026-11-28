@@ -23,6 +23,7 @@ from app.components.dashboard_data import (  # noqa: E402
     get_filter_bounds,
     load_cleaned_transactions,
     load_report_artifacts,
+    sanitize_markdown_preview,
 )
 from expense_tracker.config import DEFAULT_CLEANED_CSV_PATH  # noqa: E402
 from expense_tracker.data_loader import DataLoadError  # noqa: E402
@@ -236,7 +237,7 @@ def main() -> None:
 
         if artifacts["markdown_text"] is not None:
             with st.expander("Preview EXPENSE_REPORT.md", expanded=False):
-                st.markdown(artifacts["markdown_text"])
+                st.markdown(sanitize_markdown_preview(artifacts["markdown_text"]))
 
         st.markdown(
             "---\n"

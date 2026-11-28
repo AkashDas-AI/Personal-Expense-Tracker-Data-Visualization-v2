@@ -11,6 +11,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
+import re
 from typing import Any
 
 import pandas as pd
@@ -151,3 +152,12 @@ def load_report_artifacts(
         "markdown_text": md_text,
         "pdf_bytes": pdf_bytes,
     }
+
+
+def sanitize_markdown_preview(markdown_text: str) -> str:
+    """Replace relative chart image links with a safe note for Streamlit preview."""
+    return re.sub(
+        r"!\[([^\]]*)\]\(\.\./outputs/charts/[^)]+\)",
+        r"*Chart (`\1`): view interactively in the dashboard tabs or download the full Markdown/PDF report.*",
+        markdown_text,
+    )

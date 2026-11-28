@@ -6,6 +6,7 @@ from app.components.dashboard_data import (
     get_filter_bounds,
     load_cleaned_transactions,
     load_report_artifacts,
+    sanitize_markdown_preview,
 )
 
 __all__ = [
@@ -14,4 +15,5 @@ __all__ = [
     "get_filter_bounds",
     "load_cleaned_transactions",
     "load_report_artifacts",
+    "sanitize_markdown_preview",
 ]
