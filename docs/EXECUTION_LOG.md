@@ -43,3 +43,10 @@ Chronological record of project milestones, implemented changes, and validation 
 
 - **Action:** Audited raw workbook cells (`openpyxl`), CSV source-mapping (`pandas`), `tests/test_processed_csv.py`, and dataset documentation. Corrected `docs/DATASET_AND_MODEL.md` to distinguish between inferred currency (`NON-GBP PURCH FEE`, UK locations) and unconfirmed workbook metadata (`General` number format, no currency column), and documented exact Excel date cell counts (3,751 `str` vs 2,816 `datetime` with `mm/dd/yyyy`/`m/d/yyyy` formatting).
 - **Validation:** Verified 1-to-1 row/column mapping across all 6,567 transactions (`0` missing dates in rows `2..6568`, `0.0` max balance diff) and confirmed clean Git working tree on `main`.
+
+---
+
+## 2026-11-28 — Phase 4: Expense Data Loading Completed
+
+- **Action:** Implemented centralized path and schema configuration in `src/expense_tracker/config.py`, implemented `load_transactions()`, `validate_transaction_schema()`, `DataLoadError`, and `DataFileNotFoundError` in `src/expense_tracker/data_loader.py`, exported them from `src/expense_tracker/__init__.py`, integrated the loader into `main.py`, added 11 unit/integration tests in `tests/test_data_loader.py`, and updated `docs/MODULES.md`, `docs/DATA_FLOW.md`, `docs/TESTING_GUIDE.md`, and `docs/DEVELOPMENT_ROADMAP.md`.
+- **Validation:** Ran full `pytest -v` suite (`14 passed in 4.01s`: 11 in `test_data_loader.py`, 3 in `test_processed_csv.py`), executed `python main.py` (`Loaded 6567 transactions across 11 columns...`), and verified package imports.
