@@ -12,7 +12,12 @@ SRC_DIR = Path(__file__).resolve().parent / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+from expense_tracker.analytics import (  # noqa: E402
+    calculate_category_summary,
+    save_category_analysis_outputs,
+)
 from expense_tracker.config import (  # noqa: E402
+    DEFAULT_CATEGORY_SUMMARY_CSV_PATH,
     DEFAULT_CLEANED_CSV_PATH,
     DEFAULT_PROCESSED_CSV_PATH,
 )
@@ -24,7 +29,7 @@ from expense_tracker.data_loader import DataLoadError, load_transactions  # noqa
 
 
 def main() -> int:
-    """Load and clean the standardized transaction dataset and save audit artifacts."""
+    """Load, clean, and run category-wise expense analysis on transactions."""
     try:
         raw_df = load_transactions(DEFAULT_PROCESSED_CSV_PATH)
     except DataLoadError as exc:
@@ -37,10 +42,19 @@ def main() -> int:
     )
     save_cleaned_outputs(cleaned_df, report)
 
+    category_summary, category_meta = calculate_category_summary(cleaned_df)
+    save_category_analysis_outputs(category_summary, category_meta)
+
     print(
         f"Loaded {len(raw_df)} and cleaned {len(cleaned_df)} transactions "
         f"(dates corrected: {len(report.date_corrections)}, "
         f"unresolved: {len(report.unresolved_dates)}) -> {DEFAULT_CLEANED_CSV_PATH}."
+    )
+    print(
+        f"Category analysis: {category_meta['total_debit_transactions']} debit "
+        f"transactions across {category_meta['total_categories']} categories "
+        f"(total: {category_meta['overall_debit_total']:.2f}, currency unconfirmed) "
+        f"-> {DEFAULT_CATEGORY_SUMMARY_CSV_PATH}."
     )
     return 0
 

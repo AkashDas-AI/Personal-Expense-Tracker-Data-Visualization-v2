@@ -18,6 +18,12 @@ REPORTS_DIR: Path = PROJECT_ROOT / "reports"
 DEFAULT_CLEANING_AUDIT_JSON_PATH: Path = REPORTS_DIR / "data_cleaning_audit.json"
 DEFAULT_CLEANING_AUDIT_MD_PATH: Path = REPORTS_DIR / "data_cleaning_audit.md"
 
+OUTPUTS_DIR: Path = PROJECT_ROOT / "outputs"
+OUTPUTS_SUMMARIES_DIR: Path = OUTPUTS_DIR / "summaries"
+DEFAULT_CATEGORY_SUMMARY_CSV_PATH: Path = OUTPUTS_SUMMARIES_DIR / "category_expense_summary.csv"
+DEFAULT_CATEGORY_REPORT_JSON_PATH: Path = OUTPUTS_SUMMARIES_DIR / "category_analysis_report.json"
+DEFAULT_CATEGORY_REPORT_MD_PATH: Path = OUTPUTS_SUMMARIES_DIR / "category_analysis_report.md"
+
 EXPECTED_TRANSACTION_COLUMNS: tuple[str, ...] = (
     "transaction_number",
     "transaction_date",
