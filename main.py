@@ -23,16 +23,21 @@ from expense_tracker.config import (  # noqa: E402
     DEFAULT_CLEANED_CSV_PATH,
     DEFAULT_MONTHLY_SUMMARY_CSV_PATH,
     DEFAULT_PROCESSED_CSV_PATH,
+    OUTPUTS_CHARTS_DIR,
 )
 from expense_tracker.data_cleaning import (  # noqa: E402
     clean_transactions,
     save_cleaned_outputs,
 )
 from expense_tracker.data_loader import DataLoadError, load_transactions  # noqa: E402
+from expense_tracker.visualization import (  # noqa: E402
+    VisualizationError,
+    generate_all_charts,
+)
 
 
 def main() -> int:
-    """Load, clean, and run category-wise and monthly trend analyses."""
+    """Load, clean, analyze, and generate Phase 8 static visualizations."""
     try:
         raw_df = load_transactions(DEFAULT_PROCESSED_CSV_PATH)
     except DataLoadError as exc:
@@ -53,6 +58,17 @@ def main() -> int:
     )
     save_monthly_analysis_outputs(monthly_summary, monthly_cat_summary, monthly_meta)
 
+    try:
+        chart_paths = generate_all_charts(
+            category_summary,
+            monthly_summary,
+            monthly_cat_summary,
+            output_dir=OUTPUTS_CHARTS_DIR,
+        )
+    except VisualizationError as exc:
+        print(f"Error generating charts: {exc}", file=sys.stderr)
+        return 1
+
     print(
         f"Loaded {len(raw_df)} and cleaned {len(cleaned_df)} transactions "
         f"(dates corrected: {len(report.date_corrections)}, "
@@ -69,6 +85,9 @@ def main() -> int:
         f"({monthly_meta['first_month']} to {monthly_meta['last_month']}, "
         f"total: {monthly_meta['overall_debit_total']:.2f}, currency unconfirmed) "
         f"-> {DEFAULT_MONTHLY_SUMMARY_CSV_PATH}."
+    )
+    print(
+        f"Generated {len(chart_paths)} PNG charts -> {OUTPUTS_CHARTS_DIR}."
     )
     return 0
 

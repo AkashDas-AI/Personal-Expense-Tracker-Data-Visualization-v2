@@ -29,6 +29,17 @@ DEFAULT_MONTHLY_CATEGORY_CSV_PATH: Path = OUTPUTS_SUMMARIES_DIR / "monthly_categ
 DEFAULT_MONTHLY_REPORT_JSON_PATH: Path = OUTPUTS_SUMMARIES_DIR / "monthly_trend_report.json"
 DEFAULT_MONTHLY_REPORT_MD_PATH: Path = OUTPUTS_SUMMARIES_DIR / "monthly_trend_report.md"
 
+OUTPUTS_CHARTS_DIR: Path = OUTPUTS_DIR / "charts"
+CHART_FILENAMES: tuple[str, ...] = (
+    "CATEGORY_EXPENSE_BAR.png",
+    "CATEGORY_DISTRIBUTION.png",
+    "TOP_FIVE_CATEGORIES.png",
+    "MONTHLY_EXPENSE_TREND.png",
+    "MONTHLY_TRANSACTION_VOLUME.png",
+    "MONTHLY_CATEGORY_TREND.png",
+    "MONTH_OVER_MONTH_CHANGE.png",
+)
+
 EXPECTED_TRANSACTION_COLUMNS: tuple[str, ...] = (
     "transaction_number",
     "transaction_date",
