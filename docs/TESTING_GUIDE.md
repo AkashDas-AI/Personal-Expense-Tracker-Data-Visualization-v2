@@ -5,9 +5,11 @@
 
 ## 1. Test Organization
 
-All automated tests live under the `tests/` directory and are executed using `pytest` (configured in `pyproject.toml`). As modules are implemented in `src/expense_tracker/` (Phases 4–11), corresponding unit and integration tests will be added under `tests/` (e.g., `test_data_loader.py`, `test_data_cleaning.py`, `test_analytics.py`).
+All automated tests live under the `tests/` directory and are executed using `pytest` (configured in `pyproject.toml`). Current test modules:
+- `tests/test_processed_csv.py` — Validates the standardized processed CSV (`6,567 × 11`, unique `transaction_number`, debit/credit mutual exclusivity).
+- `tests/test_data_loader.py` — Validates `load_transactions()` and `validate_transaction_schema()` (default/custom paths, value & null preservation, missing files, empty/header-only CSVs, missing columns, malformed/unreadable CSVs).
 
-Synthetic or minimal test fixtures will be kept strictly separate from the primary public analytical dataset.
+Synthetic or minimal test fixtures are kept strictly separate from the primary public analytical dataset (using `pytest`'s `tmp_path`).
 
 ## 2. Activating the Virtual Environment
 
