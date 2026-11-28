@@ -24,6 +24,11 @@ DEFAULT_CATEGORY_SUMMARY_CSV_PATH: Path = OUTPUTS_SUMMARIES_DIR / "category_expe
 DEFAULT_CATEGORY_REPORT_JSON_PATH: Path = OUTPUTS_SUMMARIES_DIR / "category_analysis_report.json"
 DEFAULT_CATEGORY_REPORT_MD_PATH: Path = OUTPUTS_SUMMARIES_DIR / "category_analysis_report.md"
 
+DEFAULT_MONTHLY_SUMMARY_CSV_PATH: Path = OUTPUTS_SUMMARIES_DIR / "monthly_expense_summary.csv"
+DEFAULT_MONTHLY_CATEGORY_CSV_PATH: Path = OUTPUTS_SUMMARIES_DIR / "monthly_category_summary.csv"
+DEFAULT_MONTHLY_REPORT_JSON_PATH: Path = OUTPUTS_SUMMARIES_DIR / "monthly_trend_report.json"
+DEFAULT_MONTHLY_REPORT_MD_PATH: Path = OUTPUTS_SUMMARIES_DIR / "monthly_trend_report.md"
+
 EXPECTED_TRANSACTION_COLUMNS: tuple[str, ...] = (
     "transaction_number",
     "transaction_date",

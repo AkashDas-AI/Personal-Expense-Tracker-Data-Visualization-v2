@@ -14,11 +14,14 @@ if str(SRC_DIR) not in sys.path:
 
 from expense_tracker.analytics import (  # noqa: E402
     calculate_category_summary,
+    calculate_monthly_trend_summary,
     save_category_analysis_outputs,
+    save_monthly_analysis_outputs,
 )
 from expense_tracker.config import (  # noqa: E402
     DEFAULT_CATEGORY_SUMMARY_CSV_PATH,
     DEFAULT_CLEANED_CSV_PATH,
+    DEFAULT_MONTHLY_SUMMARY_CSV_PATH,
     DEFAULT_PROCESSED_CSV_PATH,
 )
 from expense_tracker.data_cleaning import (  # noqa: E402
@@ -29,7 +32,7 @@ from expense_tracker.data_loader import DataLoadError, load_transactions  # noqa
 
 
 def main() -> int:
-    """Load, clean, and run category-wise expense analysis on transactions."""
+    """Load, clean, and run category-wise and monthly trend analyses."""
     try:
         raw_df = load_transactions(DEFAULT_PROCESSED_CSV_PATH)
     except DataLoadError as exc:
@@ -45,6 +48,11 @@ def main() -> int:
     category_summary, category_meta = calculate_category_summary(cleaned_df)
     save_category_analysis_outputs(category_summary, category_meta)
 
+    monthly_summary, monthly_cat_summary, monthly_meta = calculate_monthly_trend_summary(
+        cleaned_df
+    )
+    save_monthly_analysis_outputs(monthly_summary, monthly_cat_summary, monthly_meta)
+
     print(
         f"Loaded {len(raw_df)} and cleaned {len(cleaned_df)} transactions "
         f"(dates corrected: {len(report.date_corrections)}, "
@@ -55,6 +63,12 @@ def main() -> int:
         f"transactions across {category_meta['total_categories']} categories "
         f"(total: {category_meta['overall_debit_total']:.2f}, currency unconfirmed) "
         f"-> {DEFAULT_CATEGORY_SUMMARY_CSV_PATH}."
+    )
+    print(
+        f"Monthly analysis: {monthly_meta['months_analyzed']} months "
+        f"({monthly_meta['first_month']} to {monthly_meta['last_month']}, "
+        f"total: {monthly_meta['overall_debit_total']:.2f}, currency unconfirmed) "
+        f"-> {DEFAULT_MONTHLY_SUMMARY_CSV_PATH}."
     )
     return 0
 
