@@ -6,7 +6,7 @@
 ## 1. Prerequisites & Setup
 
 - Python 3.11+
-- Project-local virtual environment (`.venv`) with dependencies installed from `requirements.txt`:
+- Project-local virtual environment (`.venv`) with direct dependencies installed from `requirements.txt` (or use `requirements-lock.txt` for the full 49-package tested snapshot):
   ```powershell
   python -m venv .venv
   .\.venv\Scripts\Activate.ps1

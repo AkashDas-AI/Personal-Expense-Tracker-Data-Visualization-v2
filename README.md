@@ -185,7 +185,8 @@ Personal Expense Tracker with Data Visualization/
 ├── main.py                          # CLI entry point running Phases 4-11
 ├── pyproject.toml                   # Project metadata and pytest configuration
 ├── README.md                        # Root project documentation
-└── requirements.txt                 # Pinned Python dependencies
+├── requirements-lock.txt            # Full 49-package tested environment snapshot
+└── requirements.txt                 # Curated direct project dependencies
 ```
 
 ---
@@ -325,11 +326,13 @@ All screenshots below were captured directly from the live running Streamlit app
    source .venv/bin/activate
    ```
 
-4. Install pinned dependencies:
+4. Install direct dependencies:
 
    ```bash
    pip install -r requirements.txt
    ```
+
+   *(Optional: to reproduce the exact 49-package tested environment including transitive dependencies, use `pip install -r requirements-lock.txt`.)*
 
 ---
 
