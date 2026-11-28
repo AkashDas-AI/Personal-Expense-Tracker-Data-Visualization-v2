@@ -2,7 +2,7 @@
 
 **Project:** Personal Expense Tracker with Data Visualization  
 **Author:** Akash Das  
-**Status:** Phase 6 Complete (Category-wise Analysis implemented; Phases 7–10 pending).
+**Status:** Phase 7 Complete (Category-wise & Monthly Trend Analysis implemented; Phases 8–10 pending).
 
 ## 1. End-to-End Pipeline
 
@@ -14,7 +14,7 @@
    - `src/expense_tracker/data_loader.py` (`load_transactions()`) loads `data/processed/moneydata_transactions.csv` into a Pandas DataFrame, validates the 11 expected columns and non-empty records, and preserves all source values, nulls, and raw date strings for Phase 5 cleaning.
 4. **Data Cleaning (Phase 5 – Implemented):**
    - `src/expense_tracker/data_cleaning.py` (`clean_transactions()`) classifies and normalizes dates against unambiguous `DD/MM/YYYY` anchors, trims whitespace, normalizes exact case-variant city names (`location_city`: 58 → 54, `category`: 30 → 29), retains unconfirmed missing fields as `NaN`, verifies financial totals, and writes `data/processed/moneydata_transactions_cleaned.csv` plus audit reports in `reports/`.
-5. **Analytics & Insights (Phase 6 Implemented; Phases 7 & 11 Pending):**
-   - `src/expense_tracker/analytics.py` (`calculate_category_summary()`) filters strictly to `debit` transactions (`6,122` rows), excludes `445` `credit` rows, groups missing categories under `Uncategorized` for reporting (`24` rows, `1,851.20`) without mutating source data, reconciles to `511,178.92` (`100.0%`), and writes `outputs/summaries/category_expense_summary.csv` and `category_analysis_report.{json,md}`.
+5. **Analytics & Insights (Phases 6–7 Implemented; Phase 11 Pending):**
+   - `src/expense_tracker/analytics.py` (`calculate_category_summary()`, `calculate_monthly_trend_summary()`) filters strictly to `debit` transactions (`6,122` rows), excludes `445` `credit` rows, groups missing categories under `Uncategorized` for reporting (`24` rows, `1,851.20`), aggregates monthly outflows across `85` months (`2015-07` to `2022-07`) with safe MoM calculations, reconciles both to `511,178.92`, and writes summaries under `outputs/summaries/`.
 6. **Visualization & Reporting (Phases 8–10 – Pending):**
    - `src/expense_tracker/visualization.py`, `report_generator.py`, and `app/streamlit_app.py` will render charts, summary reports, and the interactive dashboard.
