@@ -11,7 +11,7 @@
 [![Plotly 7.2.0](https://img.shields.io/badge/Plotly-7.2.0-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/python/)
 [![Pytest 49 Passing](https://img.shields.io/badge/Pytest-49%20Passing-0A9EDC?logo=pytest&logoColor=white)](docs/TESTING_GUIDE.md)
 [![Dataset CC BY 4.0](https://img.shields.io/badge/Dataset-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
-[![Software License Pending](https://img.shields.io/badge/Software%20License-Pending-orange)](docs/LICENSE_SELECTION_PENDING.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Personal Expense Tracker with Data Visualization (Enhanced Edition)** is a modular Python financial data analytics pipeline and interactive Streamlit dashboard authored by **Akash Das**. It ingests raw anonymized bank transaction records, validates schemas, performs evidence-based date normalization, isolates debit outflows from credit inflows, computes category-wise and monthly statistical summaries, generates static charts and Markdown/PDF reports, and serves an interactive five-tab dashboard.
 
@@ -156,7 +156,7 @@ Personal Expense Tracker with Data Visualization/
 │   ├── DATASET_AND_MODEL.md         # Dataset schema, cleaning audit, and analytical rules
 │   ├── DEVELOPMENT_ROADMAP.md       # Phase-by-phase project roadmap
 │   ├── EXECUTION_LOG.md             # Chronological engineering log
-│   ├── LICENSE_SELECTION_PENDING.md # Software licensing status
+│   ├── LICENSING.md                 # Software (MIT) and dataset (CC BY 4.0) licensing
 │   ├── MODULES.md                   # Module-by-module API reference
 │   ├── PROJECT_OVERVIEW.md          # Project goals and evolution summary
 │   ├── README.md                    # Documentation hub
@@ -181,6 +181,7 @@ Personal Expense Tracker with Data Visualization/
 │       └── visualization.py         # Static chart generation and sparse pivot helpers
 ├── tests/                           # 49 automated pytest tests across 9 test files
 ├── CONTRIBUTING.md                  # Contribution and style guidelines
+├── LICENSE                          # MIT License (Copyright (c) 2026 Akash Das)
 ├── main.py                          # CLI entry point running Phases 4-11
 ├── pyproject.toml                   # Project metadata and pytest configuration
 ├── README.md                        # Root project documentation
@@ -421,8 +422,8 @@ The following enhancements are proposed for future iterations and are **not curr
 
 ## 19. Licensing
 
-- **Dataset License:** The underlying **MoneyData - Bank Transactions Dataset** (`DOI: 10.17632/dnxtg6n4rv.1`) is licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
-- **Software License:** The software license for this Enhanced Edition is **pending owner selection** by Akash Das. See [docs/LICENSE_SELECTION_PENDING.md](docs/LICENSE_SELECTION_PENDING.md).
+- **Software License:** The original software, tests, and documentation of this Enhanced Edition are licensed under the **MIT License** (`Copyright (c) 2026 Akash Das`). See [LICENSE](LICENSE) and [docs/LICENSING.md](docs/LICENSING.md).
+- **Dataset License:** The underlying **MoneyData - Bank Transactions Dataset** (`DOI: 10.17632/dnxtg6n4rv.1`, contributed by Robert Laramee) is licensed separately under **Creative Commons Attribution 4.0 International (CC BY 4.0)**. The MIT License applies only to the project software and does not relicense the dataset or other third-party materials.
 
 ---
 

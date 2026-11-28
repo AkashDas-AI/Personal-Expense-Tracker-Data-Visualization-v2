@@ -1,14 +1,24 @@
-# License Selection Pending
+# Software and Dataset Licensing
 
-**Project:** Personal Expense Tracker with Data Visualization  
-**Author:** Akash Das
+**Project:** Personal Expense Tracker with Data Visualization (Enhanced Edition)  
+**Author and Copyright Holder:** Akash Das
 
-## Code License Status
+## Software License (MIT License)
 
-No `LICENSE` file has been created yet for the original source code of this repository. Selecting an open-source or proprietary license (such as MIT, Apache-2.0, or another license preferred by the project owner) requires an explicit decision by **Akash Das**.
+The original source code, tests, scripts, and project documentation authored by **Akash Das** for this Enhanced Edition are licensed under the **MIT License** (`Copyright (c) 2026 Akash Das`).
 
-## Dataset License Separation
+See the root [LICENSE](../LICENSE) file for the complete license text and conditions.
 
-The primary analytical dataset used by this project - **MoneyData – Bank Transactions Dataset** (Mendeley Data, DOI: `10.17632/dnxtg6n4rv.1`) - is licensed separately under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+## Dataset License Separation (CC BY 4.0)
 
-The project's code license and the public dataset's CC BY 4.0 license are distinct and must remain clearly separated in project documentation.
+The MIT License applies strictly to the project's original software and documentation. It does **not** relicense the third-party dataset or any external materials.
+
+- **Dataset:** MoneyData - Bank Transactions Dataset
+- **Contributor:** Robert Laramee
+- **Source URL:** https://data.mendeley.com/datasets/dnxtg6n4rv/1
+- **DOI:** `10.17632/dnxtg6n4rv.1`
+- **Dataset License:** **Creative Commons Attribution 4.0 International (CC BY 4.0)**
+
+## Historical Context
+
+Before adopting the MIT License in Phase 12, this repository tracked a pending-license notice (`LICENSE_SELECTION_PENDING.md`) so the enhanced edition's software license was not conflated with either the original prototype's license or the dataset's CC BY 4.0 license. Both the original prototype and this Enhanced Edition are now explicitly MIT-licensed for their original software while preserving CC BY 4.0 attribution for the MoneyData dataset.

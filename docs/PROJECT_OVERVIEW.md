@@ -9,7 +9,7 @@
 
 The **Personal Expense Tracker with Data Visualization (Enhanced Edition)** is a modular Python application designed to process bank transaction data, clean and standardize records, perform category-wise and monthly trend analyses, generate visual and statistical insights, and present results through an interactive Streamlit dashboard.
 
-This edition evolves from Akash Das's original prototype ([Personal-Expense-Tracker-Data-Visualization](https://github.com/AkashDas-AI/Personal-Expense-Tracker-Data-Visualization)), which used 500 synthetic INR records, flat `src/*.py` modules, SQLite storage, and no automated tests. Note that the original repository's MIT license applies only to that original codebase; the enhanced edition's software license remains pending owner selection (see [LICENSE_SELECTION_PENDING.md](./LICENSE_SELECTION_PENDING.md)).
+This edition evolves from Akash Das's original prototype ([Personal-Expense-Tracker-Data-Visualization](https://github.com/AkashDas-AI/Personal-Expense-Tracker-Data-Visualization)), which used 500 synthetic INR records, flat `src/*.py` modules, SQLite storage, and no automated tests. Both the original repository and this enhanced edition license their original software under the MIT License (`Copyright (c) 2026 Akash Das`, see [../LICENSE](../LICENSE)), while keeping the third-party MoneyData dataset separate under CC BY 4.0 (see [LICENSING.md](./LICENSING.md)).
 
 Key enhancements in this edition include:
 - **Public Real-World Dataset:** Replaced synthetic records with the 7-year **MoneyData - Bank Transactions Dataset** (6,567 anonymized transactions across 85 months).

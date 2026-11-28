@@ -67,7 +67,7 @@
 - **Missing Values:** Retained as `NaN` without fabrication (`transaction_type`: 61 interest postings; `category`: 24; `location_city`: 672; `location_country`: 686; `debit_amount`: 445; `credit_amount`: 6,122).
 - **Text Standardization:** Trimmed whitespace (`category` 30 -> 29 distinct) and normalized exact case-variant city names (`location_city` 58 -> 54 distinct, e.g., `nottingham` -> `Nottingham`, `swansea` -> `Swansea`) without merging distinct cities.
 - **Financial Integrity:** `debit_amount` sum (`511,178.92`), `credit_amount` sum (`503,203.29`), `balance`, and `transaction_number` (`1..6567`) are 100% preserved. Currency remains unconfirmed in workbook metadata.
-- **Licensing Separation:** The CC BY 4.0 license applies strictly to the MoneyData dataset; the enhanced project's software license remains pending owner selection (see [LICENSE_SELECTION_PENDING.md](./LICENSE_SELECTION_PENDING.md)).
+- **Licensing Separation:** The CC BY 4.0 license applies strictly to the MoneyData dataset; the enhanced project's original software is licensed separately under the MIT License (`../LICENSE`; see [LICENSING.md](./LICENSING.md)).
 
 ## 5. Model & Learning Pipeline
 

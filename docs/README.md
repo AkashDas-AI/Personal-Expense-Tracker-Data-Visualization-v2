@@ -18,7 +18,7 @@ This folder contains all technical documentation for the **Personal Expense Trac
 | [TESTING_GUIDE.md](./TESTING_GUIDE.md) | Test organization, `.venv` activation, and `pytest` usage | Active |
 | [USER_GUIDE.md](./USER_GUIDE.md) | Guide to CLI pipeline and Streamlit dashboard usage | Active |
 | [SCREENSHOT_GUIDE.md](./SCREENSHOT_GUIDE.md) | Guidelines for capturing GitHub presentation screenshots | Active |
-| [LICENSE_SELECTION_PENDING.md](./LICENSE_SELECTION_PENDING.md) | Note on pending code license selection vs. dataset CC BY 4.0 | Pending Owner Decision |
+| [LICENSING.md](./LICENSING.md) | Software (MIT) and dataset (CC BY 4.0) licensing separation | Active |
 | [EXECUTION_LOG.md](./EXECUTION_LOG.md) | Chronological log of changes, commands, and validation results | Active |
 
 ## Maintenance Policy
