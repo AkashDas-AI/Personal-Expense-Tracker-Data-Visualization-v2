@@ -10,7 +10,7 @@
 Once completed, the application will support the following end-to-end workflow:
 
 1. **Dataset Preparation (Phase 3):** Place the unmodified public dataset (**MoneyData – Bank Transactions Dataset**) in `data/raw/` and generate the standardized CSV in `data/processed/`.
-2. **CLI / Pipeline Execution (Phases 4–9):** Run `python main.py` from the activated `.venv` to load, clean, analyze, visualize, and generate financial summary reports into `outputs/` and `reports/`.
+2. **CLI / Pipeline Execution (Phases 4–8 Implemented; Phase 9 Pending):** Run `python main.py` from the activated `.venv` to load, clean, run category/monthly analyses, and generate 7 static PNG charts into `outputs/charts/` and summaries into `outputs/summaries/`.
 3. **Interactive Dashboard (Phase 10):** Launch the Streamlit interface from the repository root:
    ```bash
    streamlit run app/streamlit_app.py

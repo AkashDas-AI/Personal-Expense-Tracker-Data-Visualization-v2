@@ -14,11 +14,11 @@
 | `data_cleaning` | `src/expense_tracker/data_cleaning.py` | Evidence-based date normalization, missing-value retention, text standardization, and audit reporting | Implemented (Phase 5) |
 | `expense_manager` | `src/expense_tracker/expense_manager.py` | Structured access and filtering over cleaned transactions | Placeholder |
 | `analytics` | `src/expense_tracker/analytics.py` | Category-wise and monthly trend analysis of categorized debit outflows | Implemented (Phases 6–7) |
-| `visualization` | `src/expense_tracker/visualization.py` | Matplotlib, Seaborn, and Plotly charts with clear labels and units | Placeholder |
+| `visualization` | `src/expense_tracker/visualization.py` | Static Matplotlib/Seaborn PNG charts for category & monthly outflow trends | Implemented (Phase 8) |
 | `report_generator` | `src/expense_tracker/report_generator.py` | Exportable financial summaries and reports | Placeholder |
 | `utils` | `src/expense_tracker/utils.py` | Shared formatting, validation, and filesystem utilities | Placeholder |
 | `streamlit_app` | `app/streamlit_app.py` | Interactive Streamlit dashboard (KPIs, filters, charts) | Placeholder |
-| `main` | `main.py` | Command-line entry point for running the pipeline (loads, cleans, runs category & monthly analyses, persists summaries) | Integrated (Phase 7) |
+| `main` | `main.py` | Command-line entry point for running the pipeline (loads, cleans, runs analytics, generates 7 PNG charts) | Integrated (Phase 8) |
 
 ## 2. Module Details
 
@@ -61,5 +61,9 @@
   - `calculate_monthly_trend_summary(df, *, uncategorized_label="Uncategorized") -> tuple[pd.DataFrame, pd.DataFrame, dict]`
   - `save_monthly_analysis_outputs(monthly_df, monthly_cat_df, metadata, ...) -> None`
   - `AnalyticsError(ValueError)` — Raised on empty inputs, missing columns, duplicate `transaction_number`, missing/invalid `transaction_date`, missing/negative debit amounts, or zero debit rows.
+
+### `src/expense_tracker/visualization.py`
+- **Purpose:** Renders 7 static PNG charts into `outputs/charts/` using Matplotlib and Seaborn from validated Phase 6 and Phase 7 summary tables with neutral monetary labels (`currency unconfirmed`).
+- **Public Interface:** `plot_category_expense_bar`, `plot_category_distribution`, `plot_top_five_categories`, `plot_monthly_expense_trend`, `plot_monthly_transaction_volume`, `plot_monthly_category_trend` (top 5 by total outflow + `"Other Categories"`), `plot_month_over_month_change` (omits undefined `NaN` first-month MoM), `generate_all_charts`, and `VisualizationError`.
 
 *(Details for remaining modules will be added as they are implemented in Phases 5–11.)*
