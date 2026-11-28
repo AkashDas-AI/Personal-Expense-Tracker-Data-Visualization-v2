@@ -92,3 +92,10 @@ Chronological record of project milestones, implemented changes, and validation 
 
 - **Action:** Implemented `app/components/dashboard_data.py` (`load_cleaned_transactions`, `get_filter_bounds`, `filter_debit_transactions`, `compute_dashboard_views`, `load_report_artifacts`), `app/components/__init__.py`, and interactive Plotly/Streamlit UI in `app/streamlit_app.py`; added 4 tests in `tests/test_dashboard.py`; updated project documentation.
 - **Validation:** Ran full `pytest -v` suite (`43 passed in 13.03s`) and verified live `streamlit run app/streamlit_app.py` server startup (`/_stcore/health` returned `200 ok` in `2.05s`).
+
+---
+
+## 2026-11-28 — Phase 11: Insights and Interpretation Completed
+
+- **Action:** Implemented `src/expense_tracker/insights.py` (`compute_category_concentration`, `compute_monthly_variability`, `compute_frequency_and_large_transactions`, `compute_category_persistence`, `generate_insights_summary`, `render_insights_markdown`, `save_insights_outputs`, `InsightsError`), updated `config.py`, `__init__.py`, `main.py`, and added the `"Insights & Interpretation"` tab in `app/streamlit_app.py`; added 3 test suites in `tests/test_insights.py` and updated `tests/test_dashboard.py`; updated project documentation.
+- **Validation:** Ran full `pytest -v` suite (`49 passed in 11.37s`) and executed `python main.py` generating `outputs/summaries/insights_summary.json` and `reports/INSIGHTS_REPORT.md` (87 lines, 12 sections, neutral monetary labels).
