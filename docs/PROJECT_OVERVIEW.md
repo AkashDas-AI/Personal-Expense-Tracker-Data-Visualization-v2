@@ -1,9 +1,10 @@
 # Project Overview
 
 **Project Title:** Personal Expense Tracker with Data Visualization  
-**Edition:** Enhanced Edition  
+**Edition:** Enhanced Edition v2  
 **Project Author:** Akash Das  
-**Project Type:** Python Data Analysis and Visualization Project
+**Project Status:** Completed and Published (12 of 12 Phases Complete)  
+**Public Repository:** https://github.com/AkashDas-AI/Personal-Expense-Tracker-Data-Visualization-v2
 
 ## 1. Purpose & Evolution from Original Project
 

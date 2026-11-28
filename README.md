@@ -1,6 +1,6 @@
 # Personal Expense Tracker with Data Visualization
 
-**Enhanced Edition | Python-Based Financial Data Analytics and Interactive Dashboard**
+**Enhanced Edition v2 | Python-Based Financial Data Analytics and Interactive Dashboard | Status: Completed and Published**
 
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![Streamlit 1.67.0](https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)

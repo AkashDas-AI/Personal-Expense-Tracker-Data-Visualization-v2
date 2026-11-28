@@ -3,14 +3,14 @@
 **Project:** Personal Expense Tracker with Data Visualization  
 **Author:** Akash Das
 
-This folder contains all technical documentation for the **Personal Expense Tracker with Data Visualization** project. All files here will be kept continuously updated as modules, datasets, models, and visualizations are implemented.
+This folder contains the technical documentation for the completed 12-phase **Personal Expense Tracker with Data Visualization (Enhanced Edition v2)** project.
 
 ## Contents
 
 | Document | Purpose | Status |
 | :--- | :--- | :--- |
-| [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md) | Project purpose, objectives, scope, features, and tech stack | Active |
-| [DEVELOPMENT_ROADMAP.md](./DEVELOPMENT_ROADMAP.md) | Complete 12-phase sequential development roadmap | Active |
+| [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md) | Project purpose, objectives, scope, features, and tech stack | Complete |
+| [DEVELOPMENT_ROADMAP.md](./DEVELOPMENT_ROADMAP.md) | Complete 12-phase sequential development roadmap (closed) | Complete |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | System architecture, tech stack, and design decisions | Complete |
 | [DATA_FLOW.md](./DATA_FLOW.md) | End-to-end data pipeline from ingestion to visualization | Complete |
 | [MODULES.md](./MODULES.md) | Module breakdown, responsibilities, and APIs | Complete |
