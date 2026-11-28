@@ -18,7 +18,11 @@
 | `report_generator` | `src/expense_tracker/report_generator.py` | Markdown & 9-page PDF report generation from Phase 5–8 outputs | Implemented (Phase 9) |
 | `utils` | `src/expense_tracker/utils.py` | Shared formatting, validation, and filesystem utilities | Placeholder |
 | `streamlit_app` | `app/streamlit_app.py` | Interactive Streamlit dashboard (KPIs, date/category filters, Plotly charts, report downloads) | Implemented (Phase 10) |
-| `main` | `main.py` | Command-line entry point for running the pipeline (loads, cleans, runs analytics, generates 7 PNGs + MD/PDF reports) | Integrated (Phase 9) |
+| `main` | `main.py` | Command-line entry point for running the pipeline (loads, cleans, analyzes, visualizes, generates reports & insights) | Integrated (Phase 11) |
+
+### `src/expense_tracker/insights.py`
+- **Purpose:** Evidence-based Phase 11 insights & interpretation engine computing category concentration, capital/savings allocation, monthly variability/IQR fences, frequency-vs-outflow correlation, large-transaction influence, and category persistence.
+- **Public Interface:** `compute_category_concentration`, `compute_monthly_variability`, `compute_frequency_and_large_transactions`, `compute_category_persistence`, `generate_insights_summary`, `render_insights_markdown`, `save_insights_outputs`, and `InsightsError`.
 
 ## 2. Module Details
 
